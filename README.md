@@ -1,97 +1,116 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🛒 WagleToBuyApp
 
-# Getting Started
+**WagleToBuyApp** is a modular, privacy-first shopping list app built with React Native. Designed for standalone use and future integration into the HomeManagerApp suite, it supports household coordination, UPC tracking, store-aware filtering, and respectful monetization.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🚀 Project Vision
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+WagleToBuyApp empowers users to manage shopping lists with precision and privacy. It supports shared household lists, private local-only modes, and intelligent item tracking—while remaining modular enough to plug into a larger home management ecosystem.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 🧩 Architecture Overview
 
-# OR using Yarn
-yarn start
+- **Modular Design**: Self-contained React Native module with clear entry points and shared contracts.
+- **Plug-in Ready**: Built to integrate into HomeManagerApp alongside To-Do and Inventory modules.
+- **Privacy-First**: Supports private lists stored locally, with optional sync for shared households.
+- **Monetization Respect**: Banner ads shown only to unsubscribed users; subscriptions remove ads.
+
+---
+
+## 📁 File Structure
 ```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+WagleToBuyApp/
+├── 00_Docs/             # Project documentation (untracked)
+├── 01_navigation/       # Navigation stack and route config
+├── 02_modules/          # Feature modules (e.g. shoppingList)
+├── 03_assets/           # Icons, images, fonts
+├── 04_config/           # Environment flags, feature toggles
+├── 05_shared/           # Reusable components, hooks, types
+├────────────_components/   # 
+├────────────_utils/        # 
+├────────────_services/     # 
+├── 06_database/         # Local DB models and migrations
+├── 07_store/            # State management (Zustand or Redux)
+└── README.md            # Project overview
 ```
+---
 
-### iOS
+## 🧭 Core Features
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### 🛒 Shopping List
+- Add/edit/delete items
+- Private list mode (local-only)
+- Shared household sync
+- Store-aware filtering and shopping mode
+- UPC tracking and price comparison
+- Purchase history and re-add flow
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 👥 Household Integration
+- Multi-user support with roles
+- Real-time sync and conflict resolution
+- Invite system via email or QR code
 
-```sh
-bundle install
-```
+### ⚙️ Settings
+- Theme toggle (light/dark)
+- Notification preferences
+- Privacy controls
+- Subscription management
 
-Then, and every time you update your native dependencies, run:
+### 💰 Monetization
+- Banner ads for unsubscribed users
+- Subscription option to remove ads
+- Respectful ad placement and suppression in private mode
 
-```sh
-bundle exec pod install
-```
+---
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## 🧩 Reusable Components
 
-```sh
-# Using npm
-npm run ios
+- `Header` – Title, store selector, sync status, mode toggle  
+- `ItemCard` – Swipeable, expandable item display  
+- `BannerAd` – Configurable ad container  
+- `SubscriptionCard` – Upgrade prompt and status  
+- `StoreDropdown`, `SyncStatusBadge`, `UPCScanner`, etc.
 
-# OR using Yarn
-yarn ios
-```
+---
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🛠️ Tech Stack
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- **Frontend**: React Native (modular components)
+- **Backend**: Firebase, Supabase, or custom Node.js API
+- **Local DB**: SQLite or Realm
+- **State**: Zustand or Redux
+- **Billing**: Google Play Billing (for subscriptions)
+- **Ads**: AdMob or similar provider
 
-## Step 3: Modify your app
+---
 
-Now that you have successfully run the app, let's make changes!
+## 📦 Deployment Strategy
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- **Standalone Release**: Published independently on Google Play
+- **Future Integration**: Plug-in module for HomeManagerApp
+- **Environment Flags**: Toggle between standalone and integrated modes
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+---
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 🧪 Testing & Feedback
 
-## Congratulations! :tada:
+- Closed testing support with feature flags
+- Feedback module for iterative improvement
+- Optional analytics for usage patterns and sync performance
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 📜 License
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+MIT License (or your preferred license)
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🙌 Author
 
-# Learn More
+**Shawn Sampson**  
+Modular app architect, privacy-focused systems thinker, and builder of user-first household tools.
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
